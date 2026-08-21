@@ -1,0 +1,8 @@
+.env
+credentials.json
+clientes.json
+clientes.json.lock
+clientes.json.tmp
+__pycache__/
+*.pyc
+credentials_b64.txt

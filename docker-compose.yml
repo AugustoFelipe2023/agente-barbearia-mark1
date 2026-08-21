@@ -1,0 +1,38 @@
+services:
+   n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 0.5
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - N8N_SECURE_COOKIE=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - agente_net
+
+   agente-barbearia:
+    build: ./app
+    container_name: agente-barbearia
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 1.0
+    env_file:
+      - .env
+    networks:
+      - agente_net
+
+
+networks:
+  agente_net:
+    driver: bridge
+
+volumes:
+  n8n_data:
